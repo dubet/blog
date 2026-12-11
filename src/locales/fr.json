@@ -1,14 +1,8 @@
 {
+	"404": "La page demandée n'existe pas (...encore ?)",
 	"copyright.claim": "Tous droits réservés.",
 	"meta": {
 		"description": "Un résumé concis de mon parcours d'ingénieur dans l'industrie logicielle."
-	},
-	"404": "La page demandée n'existe pas (...encore ?)",
-	"articleIndex": {
-		"noArticleFound": "Aucun article n'a été trouvé. Revenez plus tard."
-	},
-	"article": {
-		"backToList": "Retour à la liste"
 	},
 	"index": {
 		"title": "Accueil",
@@ -21,8 +15,7 @@
 		"languageTitle": "Langues",
 		"language": {
 			"french": "Français",
-			"english": "Anglais",
-			"russian": "Russe"
+			"english": "Anglais"
 		},
 		"programmingTitle": "Développement",
 		"educationTitle": "Diplômes",
@@ -30,14 +23,14 @@
 			{
 				"label": "Diplôme d'Ingénieur en Systèmes d'information",
 				"years": "2017 - 2020",
-				"institution": "CNAM",
-				"location": "Paris, France"
+				"location": "Paris, France",
+				"host": "CNAM"
 			},
 			{
 				"label": "Brevet de Technicien Supérieur - SIO",
 				"years": "2015 - 2017",
-				"institution": "Lycée Louis Armand",
-				"location": "Paris, France"
+				"location": "Paris, France",
+				"host": "Lycée Louis Armand"
 			}
 		],
 		"employmentTitle": "Expériences Professionnelles",
@@ -45,22 +38,16 @@
 			{
 				"label": "Architecte Logiciel",
 				"years": "Depuis 2026",
-				"company": "Alstom",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Conception de solutions pour des projets Data & AI déployés sur PaaS Microsoft Azure ou On-Premise"
 				],
-				"tags": [
-					"MCP",
-					"Ingénierie des Données",
-					"Python",
-					"ML Ops"
-				]
+				"tags": ["MCP", "Ingénierie des Données", "Python", "ML Ops"],
+				"host": "Alstom"
 			},
 			{
 				"label": "Ingénieur DevOps",
 				"years": "2024 - 2026",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Déploiement et intégration de solutions KPI sur des environnements distribués",
@@ -75,22 +62,22 @@
 					"C#",
 					"Bash",
 					"Helm"
-				]
+				],
+				"host": "Avisto"
 			},
 			{
 				"label": "Ingénieur C++",
 				"years": "2023 - 2024",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Refonte d'une application graphique d'initialisation et de gestion de pare-feux"
 				],
-				"tags": ["C++", "Qt"]
+				"tags": ["C++", "Qt"],
+				"host": "Avisto"
 			},
 			{
 				"label": "Ingénieur C++ DevOps",
 				"years": "2022 - 2023",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Maintenance d'un framework transactionnel middleware et d'une application de routage cloud native sur les PaaS Microsoft Azure",
@@ -105,12 +92,12 @@
 					"ArgoCD",
 					"Prometheus",
 					"Boost"
-				]
+				],
+				"host": "Avisto"
 			},
 			{
 				"label": "Ingénieur Sécurité C++",
 				"years": "2020 - 2022",
-				"company": "Silicom",
 				"location": "Guyancourt, France",
 				"content": [
 					"Maintien d'un ensemble de composants pour la transmission sécurisée de métriques de performance réseau (latence, délai...) entre des serveurs embarqués GNU/Linux situés sur des plates-formes navales mobiles",
@@ -125,43 +112,50 @@
 					"SonarQube",
 					"SNMP",
 					"Docker"
-				]
+				],
+				"host": "Silicom"
 			},
 			{
 				"label": "Testeur Applicatif (Alternance)",
 				"years": "2017 - 2020",
-				"company": "EDF",
 				"location": "Saint-Denis, France",
 				"content": [
 					"Test et suivi d'une application de surveillance critique au coeur des métiers de la sûreté nucléaire",
 					"Spécification technique et fonctionnelle de la refonte de cette application en alignement avec les besoins métiers (performance, fiabilité, robustesse)",
 					"Développement de macros VBA Excel pour l'édition de documents critique à forte valeur ajoutée"
 				],
-				"tags": ["PHP", "Javascript", "MySQL", "VBA"]
+				"tags": ["PHP", "Javascript", "MySQL", "VBA"],
+				"host": "EDF"
 			},
 			{
 				"label": "Développeur Web (Stage)",
 				"years": "2017",
-				"company": "RATP",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Maintenance d'un portail Web applicatif en PHP / Javascript",
 					"Optimisation des requêtes SQL et correction de bogues",
 					"Développement de fonctionnalités pour une application de gestion des ordres de travail"
 				],
-				"tags": ["PHP", "Javascript", "MySQL"]
+				"tags": ["PHP", "Javascript", "MySQL"],
+				"host": "RATP"
 			},
 			{
 				"label": "Administrateur Systèmes & Réseaux (Stage)",
 				"years": "2016",
-				"company": "RATP",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Développement d'un daemon de gestion des accès SFTP sur des serveurs RHEL5",
 					"Montée en compétences sur l'administration système et les réseaux"
 				],
-				"tags": ["Bash", "VirtualBox", "SFTP"]
+				"tags": ["Bash", "VirtualBox", "SFTP"],
+				"host": "RATP"
 			}
-		]
+		],
+		"photoAlt": "Photographie de Cyril Dubet"
+	},
+	"notFound": {
+		"title": "404 - Page Introuvable",
+		"heading": "Introuvable",
+		"message": "La page que vous recherchez n'existe pas."
 	}
 }

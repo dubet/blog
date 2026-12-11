@@ -1,0 +1,15 @@
+---
+import { LOCALES, type Locale } from "@common";
+import IndexPage from "@components/IndexPage.astro";
+
+export function getStaticPaths() {
+	return LOCALES.map((locale: Locale) => ({
+		params: { locale },
+		props: { locale: locale as Locale },
+	}));
+}
+
+const { locale } = Astro.props;
+---
+
+<IndexPage locale={locale} />

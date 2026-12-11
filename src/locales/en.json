@@ -1,14 +1,8 @@
 {
+	"404": "The requested page does not exist (...yet?)",
 	"copyright.claim": "All rights reserved.",
 	"meta": {
 		"description": "A concise overview of my engineering course in the software industry."
-	},
-	"404": "The requested page does not exist (...yet?)",
-	"articleIndex": {
-		"noArticleFound": "No article found. Come back later."
-	},
-	"article": {
-		"backToList": "Back to list"
 	},
 	"index": {
 		"title": "Home",
@@ -21,8 +15,7 @@
 		"languageTitle": "Languages",
 		"language": {
 			"french": "French",
-			"english": "English",
-			"russian": "Russian"
+			"english": "English"
 		},
 		"programmingTitle": "Programming",
 		"educationTitle": "Education",
@@ -30,14 +23,14 @@
 			{
 				"label": "Engineer's Degree - Software Engineering",
 				"years": "2017 - 2020",
-				"institution": "CNAM",
-				"location": "Paris, France"
+				"location": "Paris, France",
+				"host": "CNAM"
 			},
 			{
 				"label": "Higher Technician Diploma - IT Services for Organizations",
 				"years": "2015 - 2017",
-				"institution": "Lycée Louis Armand",
-				"location": "Paris, France"
+				"location": "Paris, France",
+				"host": "Lycée Louis Armand"
 			}
 		],
 		"employmentTitle": "Work Experiences",
@@ -45,22 +38,16 @@
 			{
 				"label": "Software Architect",
 				"years": "Since 2026",
-				"company": "Alstom",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Designed solutions for Data & AI solutions on Microsoft Azure PaaS or on-premise clusters"
 				],
-				"tags": [
-					"MCP",
-					"Data Engineering",
-					"Python",
-					"ML Ops"
-				]
+				"tags": ["MCP", "Data Engineering", "Python", "ML Ops"],
+				"host": "Alstom"
 			},
 			{
 				"label": "DevOps Engineer",
 				"years": "2024 - 2026",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Deployed and integrated KPI solutions for multiple distributed on-premise clusters",
@@ -75,22 +62,22 @@
 					"C#",
 					"Bash",
 					"Helm"
-				]
+				],
+				"host": "Avisto"
 			},
 			{
 				"label": "C++ Engineer",
 				"years": "2023 - 2024",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Redesigned a graphical desktop application for initializing, verifying and managing firewalls"
 				],
-				"tags": ["C++", "Qt"]
+				"tags": ["C++", "Qt"],
+				"host": "Avisto"
 			},
 			{
 				"label": "C++ DevOps Engineer",
 				"years": "2022 - 2023",
-				"company": "Avisto",
 				"location": "Cachan, France",
 				"content": [
 					"Maintained a transactional middleware framework and a cloud native routing application on Microsoft Azure PaaS",
@@ -105,12 +92,12 @@
 					"ArgoCD",
 					"Prometheus",
 					"Boost"
-				]
+				],
+				"host": "Avisto"
 			},
 			{
 				"label": "C++ Security Engineer",
 				"years": "2020 - 2022",
-				"company": "Silicom",
 				"location": "Guyancourt, France",
 				"content": [
 					"Maintained a set of components for the secure transmission of network performance metrics (latency, delay...) between GNU/Linux embedded servers located on mobile naval platforms",
@@ -125,43 +112,50 @@
 					"SonarQube",
 					"SNMP",
 					"Docker"
-				]
+				],
+				"host": "Silicom"
 			},
 			{
 				"label": "QA Tester (Apprenticeship)",
 				"years": "2017 - 2020",
-				"company": "EDF",
 				"location": "Saint-Denis, France",
 				"content": [
 					"Tested and monitored a critical surveillance application at the heart of the nuclear safety business",
 					"Specified technical and functional requirements for the redesign of the solution in alignment with business needs (performance, reliability, robustness)",
 					"Developed VBA Excel macros for the edition of critical documents with high added value"
 				],
-				"tags": ["PHP", "Javascript", "MySQL", "VBA"]
+				"tags": ["PHP", "Javascript", "MySQL", "VBA"],
+				"host": "EDF"
 			},
 			{
 				"label": "Web Developer (Internship)",
 				"years": "2017",
-				"company": "RATP",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Maintained a Web portal application in PHP & Javascript",
 					"Optimized SQL queries and fixed bugs",
 					"Developed features for a work order management application"
 				],
-				"tags": ["PHP", "Javascript", "MySQL"]
+				"tags": ["PHP", "Javascript", "MySQL"],
+				"host": "RATP"
 			},
 			{
 				"label": "Network System Administrator (Internship)",
 				"years": "2016",
-				"company": "RATP",
 				"location": "Saint-Ouen, France",
 				"content": [
 					"Developed a daemon for SFTP access management on Red Hat Enterprise Linux 5 servers",
 					"Increased skills on system administration and networks"
 				],
-				"tags": ["Bash", "VirtualBox", "SFTP"]
+				"tags": ["Bash", "VirtualBox", "SFTP"],
+				"host": "RATP"
 			}
-		]
+		],
+		"photoAlt": "Photograph of Cyril Dubet"
+	},
+	"notFound": {
+		"title": "404 - Page Not Found",
+		"heading": "Not Found",
+		"message": "The page you're looking for doesn't exist."
 	}
 }

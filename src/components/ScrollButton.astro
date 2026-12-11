@@ -1,17 +1,16 @@
 ---
-import { BsArrowDown } from "solid-icons/bs";
+import Icon from "@components/Icon.astro";
 ---
 
-<button id="scroll-button" class="hero-button cursor-pointer animate-bounce" aria-label="Scroll down button" title="Scroll down button">
-	<BsArrowDown size={36} />
+<button id="scroll-button" class="hero-button cursor-pointer animate-bounce" aria-label="Scroll down" title="Scroll down">
+	<Icon name="ArrowDown" size={36} />
 </button>
 
 <script>
-	const button = document.getElementById('scroll-button');
-	const target = document.getElementsByTagName('main');
+	const button = document.getElementById("scroll-button");
 
-	button?.addEventListener('click', () => {
-		target[0]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+	button?.addEventListener("click", () => {
+		document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
 		button.blur();
 	});
 </script>

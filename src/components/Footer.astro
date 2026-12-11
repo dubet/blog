@@ -1,14 +1,15 @@
 ---
-import { COPYRIGHT_DATE, COPYRIGHT_USER, getCurrentYear, } from "@common";
-import { BsCCircle } from "solid-icons/bs";
+import { COPYRIGHT_DATE, getCurrentYear } from "@common";
+import Icon from "@components/Icon.astro";
+import { CV } from "@data/cv";
 ---
 
 <footer class="bg-1st">
-	<div class=" text-center p-6 fg-white md:text-lg sm:text-sm">
-		<div class="font-bold flex flex-wrap gap-2 text-center content-center items-center justify-center text-white">
+	<div class="text-center p-6 text-white md:text-lg sm:text-sm">
+		<div class="font-bold flex flex-wrap gap-2 text-center content-center items-center justify-center">
 			<span>{COPYRIGHT_DATE} - {getCurrentYear()}</span>
-			<BsCCircle />
-			<span>{COPYRIGHT_USER}</span>
+			<Icon name="CCircle" />
+			<span>{CV.name}</span>
 		</div>
 	</div>
 </footer>

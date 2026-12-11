@@ -7,20 +7,17 @@
 			}
 		],
 		"verbatimModuleSyntax": false,
-		"moduleResolution": "node16",
-		"module": "node16",
+		"moduleResolution": "bundler",
+		"module": "ESNext",
 		"paths": {
-			"@components/*": ["./src/components/*"],
-			"@emojis/*": ["./src/components/emojis/*"],
-			"@icons/*": ["./src/components/icons/*"],
-			"@layouts/*": ["./src/layouts/*"],
-			"@stylesheets/*": ["./src/stylesheets/*"],
 			"@common": ["./src/common.ts"],
-			"@styles/*": ["./src/styles/*"],
+			"@components/*": ["./src/components/*"],
+			"@data/*": ["./src/data/*"],
+			"@emojis/*": ["./src/components/emojis/*"],
+			"@layouts/*": ["./src/layouts/*"],
 			"@locales/*": ["./src/locales/*"],
-			"@/*": ["./src/*"]
-		},
-		"jsxImportSource": "solid-js"
+			"@styles/*": ["./src/styles/*"]
+		}
 	},
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"]

@@ -1,11 +1,7 @@
-.yarn
 dist/
 .astro/
 node_modules/
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 .firebase
-pnpm-workspace.yaml
 .DS_Store

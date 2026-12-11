@@ -3,32 +3,30 @@ name: Deploy to Firebase Hosting
 on:
   push:
     branches:
-    - main
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout the code
-      uses: actions/checkout@v4
-    - name: Set up Node
-      uses: actions/setup-node@v4
-      with:
-        node-version: '26'
-        check-latest: true
-    - name: Set up pnpm & corepack
-      run: |
-        node --version
-        corepack enable pnpm
-        corepack use pnpm@11.1.3
-        pnpm install
-    - name: Build sources
-      run: |
-        pnpm build
-        pnpm minify
-    - uses: FirebaseExtended/action-hosting-deploy@v0.11.0
-      with:
-        repoToken: ${{ secrets.GITHUB_TOKEN }}
-        firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DUBET_FR }}
-        channelId: live
-        projectId: dubet-fr
+      - name: Checkout the code
+        uses: actions/checkout@v5
+      - name: Set up pnpm
+        run: corepack enable pnpm
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Build sources
+        run: pnpm build
+      - uses: FirebaseExtended/action-hosting-deploy@v0.11.0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DUBET_FR }}
+          channelId: live
+          projectId: dubet-fr

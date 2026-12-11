@@ -8,8 +8,15 @@ const { label, level } = Astro.props;
 ---
 
 <div class="flex w-full flex-col gap-1 text-base font-bold text-black">
-	{label}
-	<div class="flex h-2 bg-2nd rounded-md">
-		<div class="flex bg-1st rounded-md" style=`width: ${level}%;`></div>
+	<span>{label}</span>
+	<div
+		role="progressbar"
+		aria-label={label}
+		aria-valuemin="0"
+		aria-valuemax="100"
+		aria-valuenow={level}
+		class="flex h-2 bg-2nd rounded-md"
+	>
+		<div class="flex bg-1st rounded-md" style={{ width: `${level}%` }}></div>
 	</div>
 </div>

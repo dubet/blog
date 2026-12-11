@@ -4,31 +4,20 @@
 	"version": "1.0",
 	"scripts": {
 		"dev": "astro dev",
-		"check": "astro check",
 		"build": "astro check && astro build",
 		"preview": "astro preview",
-		"minify": "html-minifier-terser --input-dir dist --output-dir dist --config-file ./html-minifier-terser.config.json --file-ext html && html-minifier-terser --input-dir dist --output-dir dist --config-file ./html-minifier-terser.config.json --file-ext css"
+		"check": "astro check",
+		"lint": "biome check ."
 	},
 	"dependencies": {
-		"@astrojs/check": "^0.9.10",
-		"@astrojs/markdown-remark": "^7.3.1",
-		"@astrojs/mdx": "^7.0.8",
-		"@astrojs/solid-js": "^7.0.2",
-		"@tailwindcss/vite": "^4.3.3",
-		"astro": "^7.3.3",
-		"firebase-tools": "^15.30.2",
-		"html-minifier-terser": "^7.2.0",
-		"i18next": "^26.4.2",
-		"rehype-github-emoji": "^1.0.0",
-		"rehype-twemoji": "^0.0.6",
-		"solid-icons": "^1.2.0",
-		"solid-js": "^1.9.15",
-		"tailwindcss": "^4.3.3",
-		"typescript": "^6.0.3",
-		"unist-util-visit": "^5.1.0"
+		"@tailwindcss/vite": "^4.3.5",
+		"astro": "^7.5.0",
+		"tailwindcss": "^4.3.5"
 	},
 	"packageManager": "pnpm@12.5.1+sha512.e3f305bc784a2bc89f5ad3b6138889470fae8d2af5f36b61216ec91c2c3d64089775f9de38aac331044ea40f245cb0d5666392dfdf65824e1907ef6a2c62de5f",
 	"devDependencies": {
-		"@biomejs/biome": "2.5.2"
+		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "2.6.10",
+		"typescript": "^6.0.3"
 	}
 }

@@ -1,76 +1,84 @@
 import enLocale from "@locales/en.json";
 import frLocale from "@locales/fr.json";
-import ruLocale from "@locales/ru.json";
-import i18next from "i18next";
 
-export type Locale = "en" | "fr" | "ru";
+export const LOCALES = ["en", "fr"] as const;
+export type Locale = (typeof LOCALES)[number];
 
-export const COPYRIGHT_USER: string = "Cyril Dubet";
-export const COPYRIGHT_DATE: string = "2023";
 export const DEFAULT_LOCALE: Locale = "fr";
+export const COPYRIGHT_DATE = 2023;
+
+// The French file must have the same shape as the English one: a missing or
+// renamed key becomes a type error here (and in `astro check`).
+export type Translation = typeof enLocale;
+const fr = frLocale satisfies Translation;
+
+const RESOURCES: Record<Locale, Translation> = { en: enLocale, fr };
+
+export const getTranslation = (locale: Locale): Translation =>
+	RESOURCES[locale];
 
 export interface EducationEntry {
 	label: string;
 	years: string;
-	institution: string;
+	host: string;
 	location: string;
 }
 
 export interface EmploymentEntry {
 	label: string;
 	years: string;
-	company: string;
+	host: string;
 	location: string;
 	content: string[];
 	tags: string[];
 }
 
-const I18N = (() => {
-	i18next.init({
-		fallbackLng: DEFAULT_LOCALE,
-		debug: false,
-		resources: {
-			en: { translation: enLocale },
-			fr: { translation: frLocale },
-			ru: { translation: ruLocale },
-		},
-	});
+export const isLocale = (value: string): value is Locale =>
+	(LOCALES as readonly string[]).includes(value);
 
-	return i18next;
-})();
-
-export const initLocale = (locale: Locale) => {
-	I18N.changeLanguage(locale);
-
-	return I18N.t;
+/** Age in whole years, computed on UTC calendar dates to match `birthDate`. */
+export const getAge = (birthDate: Date, today: Date = new Date()): number => {
+	let age = today.getUTCFullYear() - birthDate.getUTCFullYear();
+	const monthDiff = today.getUTCMonth() - birthDate.getUTCMonth();
+	if (
+		monthDiff < 0 ||
+		(monthDiff === 0 && today.getUTCDate() < birthDate.getUTCDate())
+	) {
+		age--;
+	}
+	return age;
 };
 
-export const getAge = (date: Date): number => {
-	const today: Date = new Date();
-	const diff: number = today.getTime() - date.getTime();
-	const ageDate: Date = new Date(diff);
-	return Math.abs(ageDate.getUTCFullYear() - 1970);
+const EN_ORDINAL_SUFFIXES: Partial<Record<Intl.LDMLPluralRule, string>> & {
+	other: string;
+} = {
+	one: "st",
+	two: "nd",
+	few: "rd",
+	other: "th",
 };
 
 export const getFormattedDate = (date: Date, locale: Locale): string => {
-	const day = date.getDate();
-	const suffix: string | undefined = (() => {if (locale == "en") { return day >= 11 && day <= 13 ? "th" : ["th", "st", "nd", "rd"][day % 10] } if (locale == "fr") { return day == 1 ? "er" : undefined } return undefined; })();
-	const weekday = date.toLocaleDateString(locale, { weekday: "long" });
-	const month = date.toLocaleDateString(locale, { month: "long" });
-	const year = date.getFullYear();
+	const format = (options: Intl.DateTimeFormatOptions) =>
+		new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
+			date,
+		);
 
-	switch (locale) {
-		case "en":
-			return `${weekday}, ${month} ${day}${suffix ?? ""}, ${year}`;
-		case "fr":
-			return `${weekday[0]?.toUpperCase() + weekday.slice(1)} ${day}${suffix ?? ""} ${month} ${year}`;
-		case "ru":
-			return `${weekday[0]?.toUpperCase() + weekday.slice(1)}, ${day} ${month} ${year}`;
-		default:
-			throw new Error("Invalid locale for formatted date");
+	const day = date.getUTCDate();
+	const year = date.getUTCFullYear();
+	const weekday = format({ weekday: "long" });
+	const month = format({ month: "long" });
+
+	if (locale === "en") {
+		const suffix =
+			EN_ORDINAL_SUFFIXES[
+				new Intl.PluralRules("en", { type: "ordinal" }).select(day)
+			];
+		return `${weekday}, ${month} ${day}${suffix}, ${year}`;
 	}
+
+	const suffix = day === 1 ? "er" : "";
+	return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${day}${suffix} ${month} ${year}`;
 };
 
-export const getCurrentYear = (): string => {
-	return new Date(Date.now()).getFullYear().toString();
-}
+export const getCurrentYear = (): string => String(new Date().getFullYear());

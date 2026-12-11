@@ -1,5 +1,5 @@
 ---
-import type { Locale } from "@common";
+import { LOCALES, type Locale } from "@common";
 import ScrollButton from "./ScrollButton.astro";
 
 interface Props {
@@ -9,17 +9,27 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<header class=" min-h-svh flex-col items-center justify-center gap-4 text-white flex bg-1st">
-	<div class="absolute right-8 top-8">
-		<div class="flex items-center gap-4">
-			{["en", "fr"].map((l: string) => (
-				l == locale
-					? <button class="hero-button text-xl" disabled={true}>{l.toUpperCase()}</button>
-					: <a href={"/" + l + "/"} class="hero-button text-xl">{l.toUpperCase()}</a>
-			))}
-		</div>
-	</div>
-	<h1 class="text-7xl font-thin fg-white">dubet.fr</h1>
+<header class="min-h-svh flex-col items-center justify-center gap-4 text-white flex bg-1st">
+	<nav class="absolute right-8 top-8" aria-label="Language">
+		<ul class="flex items-center gap-4">
+			{
+				LOCALES.map((l) =>
+					l === locale ? (
+						<li>
+							<button class="hero-button text-xl" aria-current="true" lang={l} disabled={true}>{l.toUpperCase()}</button>
+						</li>
+					) : (
+						<li>
+							<a href={`/${l}/`} hreflang={l} lang={l} class="hero-button text-xl">
+								{l.toUpperCase()}
+							</a>
+						</li>
+					),
+				)
+			}
+		</ul>
+	</nav>
+	<h1 class="text-7xl font-thin text-white">dubet.fr</h1>
 	<div class="absolute bottom-24">
 		<div class="flex items-center justify-center gap-4">
 			<ScrollButton />

@@ -1,27 +1,25 @@
 ---
 import "@styles/theme.css";
 
-import { initLocale, type Locale } from "@common";
+import { getTranslation, type Locale } from "@common";
 import ScreenTooSmall from "@components/ScreenTooSmall.astro";
 
 interface Props {
 	title: string;
-	locale: string;
+	locale: Locale;
 }
 
 const { title, locale } = Astro.props;
-
-const T = initLocale(locale as Locale);
+const t = getTranslation(locale);
 ---
 
 <html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="/assets/favicon.svg" />
-		<link rel="preload" href="/assets/fonts/merriweather-v33-cyrillic_latin-700.woff2" as="font" type="font/woff2" crossorigin>
-		<link rel="stylesheet" href="/assets/style.css">
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={T("meta.description")}>
+		<link rel="icon" href="/assets/favicon.svg" />
+		<link rel="preload" href="/assets/fonts/merriweather-v33-cyrillic_latin-700.woff2" as="font" type="font/woff2" crossorigin />
+		<meta name="description" content={t.meta.description} />
 		<title>{title}</title>
 	</head>
 	<body class="font-merriweather">
